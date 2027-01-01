@@ -25,4 +25,15 @@ public class GlobalExceptionHandler {
         String message = ex.getReason() != null ? ex.getReason() : "Request failed";
         return ResponseEntity.status(ex.getStatusCode()).body(new ApiResponse<>(null, message));
     }
+
+    @ExceptionHandler(IllegalStateException.class)
+    public ResponseEntity<ApiResponse<Void>> handleUnavailableService(IllegalStateException ex) {
+        String message = ex.getMessage() != null ? ex.getMessage() : "Required service is unavailable";
+        return ResponseEntity.status(503).body(new ApiResponse<>(null, message));
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ApiResponse<Void>> handleIllegalArgument(IllegalArgumentException ex) {
+        return ResponseEntity.badRequest().body(new ApiResponse<>(null, ex.getMessage()));
+    }
 }
